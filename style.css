@@ -3,6 +3,8 @@
   --lila: #63063e;
   --gelb: #fff4c7;
   --card-shadow: 6px 6px 9px rgba(99, 6, 62, 0.06);
+  /* Figma-Variable CARD_AUSSEN: Lila mit 10% Deckkraft */
+  --card-aussen: rgba(99, 6, 62, 0.1);
 }
 
 * {
@@ -61,7 +63,7 @@ body {
   justify-content: center;
   padding: 6px;
   border-radius: 24px;
-  font-family: "Polymath", sans-serif;
+  font-family: "polymath", sans-serif;
   font-weight: 400;
   font-size: 14px;
   line-height: 20px;
@@ -121,7 +123,7 @@ a.nav-item {
 
 .infotext,
 .meta {
-  font-family: "Polymath Text", sans-serif;
+  font-family: "polymath-text", sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 22px;
@@ -164,7 +166,7 @@ a.nav-item {
   padding: 6px 8px;
   border-radius: 24px;
   background: var(--lila);
-  font-family: "Polymath", sans-serif;
+  font-family: "polymath", sans-serif;
   font-weight: 400;
   font-size: 14px;
   line-height: 20px;
@@ -196,19 +198,38 @@ a.nav-item {
   box-shadow: var(--card-shadow);
 }
 
-.card img {
-  display: block;
-  flex-shrink: 0;
+/* Alle Karten gleich: Abstand und Höhe aus Karte 2/3 bzw. Karte 1 */
+.card {
+  gap: 32px;
+  height: 240px;
 }
 
-.card--1 { gap: 32px; }
-.card--2 { gap: 58px; height: 240px; }
-.card--3 { gap: 57px; height: 240px; }
+/* Icons: gleiche Box, gleiche Linienstärke, Farbe Lila.
+   Größe und Strich hier zentral anpassen. */
+:root {
+  --icon-height: 120px;
+  --icon-width: 175px;
+  --icon-stroke: 3px;
+}
+
+.card-icon {
+  display: block;
+  flex-shrink: 0;
+  width: var(--icon-width);
+  height: var(--icon-height);
+  overflow: visible;
+}
+
+.card-icon path {
+  stroke: var(--lila);
+  stroke-width: var(--icon-stroke);
+  vector-effect: non-scaling-stroke;
+}
 
 /* CARD_TITEL */
 .card-title {
   width: 100%;
-  font-family: "Polymath Text", sans-serif;
+  font-family: "polymath-text", sans-serif;
   font-weight: 500;
   font-size: 16px;
   line-height: 22px;
@@ -223,10 +244,10 @@ a.nav-item {
   width: 509px;
 }
 
-/* BODY (23:133): 1440px breit, Frame-Unterkante pb 24px, Frame clippt Überstand */
+/* BODY (23:133): volle Fensterbreite, damit Slider bis zum Rand laufen.
+   Inhalte richten sich weiter am 1440px-Raster aus (siehe --rand). */
 .body {
-  width: 1440px;
-  max-width: 100%;
+  width: 100%;
   padding-bottom: 24px;
   overflow-x: clip;
   display: flex;
@@ -243,11 +264,6 @@ a.nav-item {
   align-items: flex-start;
 }
 
-/* Startseite: px 64 am Themenblock, Inhalte linksbündig */
-.themenblock--start {
-  padding-left: 64px;
-  padding-right: 64px;
-}
 
 /* SUBHEAD / SUBHEADLINE */
 .subhead {
@@ -260,7 +276,7 @@ a.nav-item {
 }
 
 .subhead h2 {
-  font-family: "Polymath Text", sans-serif;
+  font-family: "polymath-text", sans-serif;
   font-weight: 500;
   font-size: 23px;
   line-height: 22px;
@@ -280,6 +296,40 @@ a.nav-item {
   width: 100%;
 }
 
+/* Startseite: Kartenreihe als Slider (horizontal scrollen, rastet an Karten ein).
+   Läuft bis zum Rand, Karten starten aber bündig mit der Überschrift (64 + 8px). */
+/* Linker Rand des 1440px-Rasters (64px Themenblock), auch auf breiten Bildschirmen */
+.themenblock--start {
+  --rand: max(64px, calc((100% - 1440px) / 2 + 64px));
+}
+
+.themenblock--start .subhead {
+  margin-left: var(--rand);
+}
+
+.slider {
+  width: 100%;
+  /* links bündig mit der Überschrift, rechts bis zum Bildschirmrand;
+     unten 16px statt 8px, damit der Karten-Schatten nicht abgeschnitten wird */
+  padding: 8px var(--rand) 16px calc(var(--rand) + 8px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: calc(var(--rand) + 8px);
+  /* Scrollleiste unsichtbar */
+  scrollbar-width: none;
+}
+
+.slider::-webkit-scrollbar {
+  display: none;
+}
+
+/* Link-Überschrift: unterstrichen wie die Links im Header */
+.subhead-link h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
 /* Unterseite: px 64 / py 8 an den Inhalten, zentriert */
 .inhalte--center {
   width: 100%;
@@ -296,10 +346,16 @@ a.nav-item {
   align-items: flex-start;
   overflow: clip;
   background: var(--lila);
-  border: 1px solid rgba(99, 6, 62, 0.1);
   border-radius: 12px;
+  /* Figma: 1px Kontur CARD_AUSSEN, außen liegend */
+  outline: 1px solid var(--card-aussen);
   box-shadow: var(--card-shadow);
   text-decoration: none;
+  scroll-snap-align: start;
+}
+
+a.tile {
+  cursor: pointer;
 }
 
 .tile-image {
@@ -311,7 +367,7 @@ a.nav-item {
 /* CARD_TITEL */
 .tile-title {
   padding: 8px;
-  font-family: "Polymath Text", sans-serif;
+  font-family: "polymath-text", sans-serif;
   font-weight: 500;
   font-size: 16px;
   line-height: 22px;
@@ -324,6 +380,7 @@ a.nav-item {
 .tile--empty {
   background: none;
   border: none;
+  outline: none;
   box-shadow: none;
   filter: drop-shadow(6px 6px 4.5px rgba(99, 6, 62, 0.06));
 }
