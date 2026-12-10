@@ -1,10 +1,49 @@
 /* Werte aus Figma (Node 23:142 "Start") */
 :root {
-  --lila: #63063e;
-  --gelb: #fff4c7;
   --card-shadow: 6px 6px 9px rgba(99, 6, 62, 0.06);
-  /* Figma-Variable CARD_AUSSEN: Lila mit 10% Deckkraft */
-  --card-aussen: rgba(99, 6, 62, 0.1);
+  /* Figma CARD (23:99): Drop-Shadow 6/6/4.5, #63063E0F */
+  --card-drop: drop-shadow(6px 6px 4.5px rgba(99, 6, 62, 0.06));
+}
+
+/* ---------- Farbschemata pro Überthema ----------
+   --dunkel: Karten, Pills, Rahmen  --hell: Seiten-/Bildfläche  --schrift: Text
+   Gilt für eine ganze Seite (Klasse am <html>) oder nur einen Themenblock. */
+
+/* KI und Recherche (Figma 22:2 / 23:271) – auch Standard */
+:root,
+.thema-recherche {
+  --dunkel: #63063e;
+  --hell: #fff4c7;
+  --schrift: #63063e;
+}
+
+/* KI und zwischenmenschliche Beziehungen (Figma 22:2) */
+.thema-beziehung {
+  --dunkel: #062e63;
+  --hell: #dff5ff;
+  --schrift: #05154b;
+}
+
+/* KI und Umwelt (Figma 35:493) */
+.thema-umwelt {
+  --dunkel: #054002;
+  --hell: #e1f2e0;
+  --schrift: #054002;
+}
+
+/* Startseite (Figma 22:2): weiß, Navigation grau */
+.thema-start {
+  --dunkel: #414141;
+  --hell: #ffffff;
+  --schrift: #414141;
+  /* Seitenfarbe, die die Themenblöcke nicht überschreiben */
+  --seitenschrift: #414141;
+}
+
+/* Startseite: Themen-Überschriften in der Farbe des Seitenkopfs,
+   nur die Karten tragen die Themenfarbe */
+.thema-start .themenblock .subhead {
+  color: var(--seitenschrift);
 }
 
 * {
@@ -14,7 +53,7 @@
 }
 
 body {
-  background: var(--gelb);
+  background: var(--hell);
 }
 
 /* Seite: horizontal zentriert, scrollt nur bei mehr Inhalt */
@@ -24,7 +63,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: var(--gelb);
+  background: var(--hell);
 }
 
 /* Oberer Block (23:143): 64px Header + 64px Gap */
@@ -45,7 +84,7 @@ body {
   z-index: 10;
   height: 64px;
   padding: 12px 20px;
-  background: var(--gelb);
+  background: var(--hell);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -68,17 +107,19 @@ body {
   font-size: 14px;
   line-height: 20px;
   letter-spacing: 0.1px;
-  color: var(--lila);
+  color: var(--schrift);
   white-space: nowrap;
 }
 
 a.nav-item {
   text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
 
 .nav-active {
-  background: var(--lila);
-  color: var(--gelb);
+  background: var(--dunkel);
+  color: var(--hell);
 }
 
 .nav-about {
@@ -105,7 +146,7 @@ a.nav-item {
   font-weight: 800;
   font-size: 64px;
   line-height: 40px;
-  color: var(--lila);
+  color: var(--schrift);
   white-space: nowrap;
 }
 
@@ -128,7 +169,7 @@ a.nav-item {
   font-size: 16px;
   line-height: 22px;
   letter-spacing: -0.5px;
-  color: var(--lila);
+  color: var(--schrift);
 }
 
 .meta-row {
@@ -165,13 +206,13 @@ a.nav-item {
   justify-content: center;
   padding: 6px 8px;
   border-radius: 24px;
-  background: var(--lila);
+  background: var(--dunkel);
   font-family: "polymath", sans-serif;
   font-weight: 400;
   font-size: 14px;
   line-height: 20px;
   letter-spacing: 0.1px;
-  color: var(--gelb);
+  color: var(--hell);
   white-space: nowrap;
 }
 
@@ -192,8 +233,10 @@ a.nav-item {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: var(--gelb);
-  border: 2px solid var(--lila);
+  background: var(--hell);
+  /* gestrichelte Kontur, außen liegend */
+  outline: 2px dashed var(--dunkel);
+  outline-offset: 0;
   border-radius: 12px;
   box-shadow: var(--card-shadow);
 }
@@ -221,7 +264,7 @@ a.nav-item {
 }
 
 .card-icon path {
-  stroke: var(--lila);
+  stroke: var(--dunkel);
   stroke-width: var(--icon-stroke);
   vector-effect: non-scaling-stroke;
 }
@@ -234,7 +277,7 @@ a.nav-item {
   font-size: 16px;
   line-height: 22px;
   letter-spacing: -0.5px;
-  color: var(--lila);
+  color: var(--schrift);
 }
 
 /* ---------- Startseite (22:2) & KI und Recherche (23:271) ---------- */
@@ -271,7 +314,7 @@ a.nav-item {
   align-items: center;
   justify-content: center;
   padding: 8px;
-  color: var(--lila);
+  color: var(--schrift);
   text-decoration: none;
 }
 
@@ -310,8 +353,9 @@ a.nav-item {
 .slider {
   width: 100%;
   /* links bündig mit der Überschrift, rechts bis zum Bildschirmrand;
-     unten 16px statt 8px, damit der Karten-Schatten nicht abgeschnitten wird */
-  padding: 8px var(--rand) 16px calc(var(--rand) + 8px);
+     oben 20px Abstand zur Themen-Überschrift (zusammen mit deren 8px = 28px);
+     unten 16px, damit der Karten-Schatten nicht abgeschnitten wird */
+  padding: 20px var(--rand) 16px calc(var(--rand) + 8px);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-padding-left: calc(var(--rand) + 8px);
@@ -323,11 +367,12 @@ a.nav-item {
   display: none;
 }
 
-/* Link-Überschrift: unterstrichen wie die Links im Header */
-.subhead-link h2 {
+/* Themen-Überschriften auf der Startseite: alle einheitlich unterstrichen
+   wie die Links im Header (auch die, die noch nirgends hinführen) */
+.themenblock--start .subhead h2 {
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 
 /* Unterseite: px 64 / py 8 an den Inhalten, zentriert */
@@ -337,54 +382,118 @@ a.nav-item {
   padding: 8px 64px;
 }
 
-/* CARD */
+/* CARD (Figma 23:99): Bildfläche gestrichelt, Titelleiste durchgezogen,
+   Farben aus dem Schema des Themas */
 .tile {
   width: 325px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  overflow: clip;
-  background: var(--lila);
+  background: var(--dunkel);
   border-radius: 12px;
-  /* Figma: 1px Kontur CARD_AUSSEN, außen liegend */
-  outline: 1px solid var(--card-aussen);
-  box-shadow: var(--card-shadow);
+  /* gestrichelte Kontur, außen liegend (2px) */
+  outline: 2px dashed var(--dunkel);
+  outline-offset: 0;
+  filter: var(--card-drop);
   text-decoration: none;
   scroll-snap-align: start;
 }
 
-a.tile {
+.tile:not(.tile--empty),
+.card,
+.themenblock--start .subhead {
   cursor: pointer;
 }
 
 .tile-image {
   width: 100%;
   height: 194px;
-  background: #ffffff;
+  background: var(--hell);
+  border-radius: 12px 12px 0 0;
 }
 
 /* CARD_TITEL */
 .tile-title {
+  width: 100%;
   padding: 8px;
+  border-radius: 0 0 12px 12px;
+  /* Textbereich: durchgezogene Kontur außen, überdeckt dort die Strichelung */
+  box-shadow: 0 0 0 2px var(--dunkel);
   font-family: "polymath-text", sans-serif;
   font-weight: 500;
   font-size: 16px;
   line-height: 22px;
   letter-spacing: -0.5px;
-  color: var(--gelb);
+  color: var(--hell);
   white-space: nowrap;
 }
 
 /* 23:388 / 23:408: ohne Füllung und Rahmen, nur Drop-Shadow */
 .tile--empty {
   background: none;
-  border: none;
   outline: none;
-  box-shadow: none;
-  filter: drop-shadow(6px 6px 4.5px rgba(99, 6, 62, 0.06));
 }
 
-.tile--empty .tile-image {
+.tile--empty .tile-image,
+.tile--empty .tile-title {
   background: none;
+  box-shadow: none;
+}
+
+/* ---------- Animation ----------
+   Kein Seitenübergang. Beim Laden blenden die Inhalte nacheinander ein
+   (steuert script.js). */
+
+html {
+  background: var(--hell);
+}
+
+/* Vor dem Einblenden unsichtbar (nur wenn script.js animiert) */
+html.einblenden .headline,
+html.einblenden .infotext,
+html.einblenden .meta-row,
+html.einblenden .subhead,
+html.einblenden .tile,
+html.einblenden .card {
+  opacity: 0;
+}
+
+/* Hover: einheitlich für alle Karten und Themen-Überschriften,
+   egal ob sie schon verlinkt sind. Kein Kippen, nur ruhiges Anheben;
+   die Höhe wird bei jedem Hover in script.js leicht neu gewürfelt. */
+.tile:not(.tile--empty),
+.card,
+.themenblock--start .subhead {
+  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tile:not(.tile--empty):hover,
+.tile:not(.tile--empty):focus-visible,
+.card:hover,
+.card:focus-visible {
+  transform: translateY(var(--hover-hoch, -6px));
+}
+
+.themenblock--start .subhead:hover,
+.themenblock--start .subhead:focus-visible {
+  transform: translateY(calc(var(--hover-hoch, -6px) / 2));
+}
+
+/* Wer reduzierte Bewegung eingestellt hat, bekommt keine Animationen */
+@media (prefers-reduced-motion: reduce) {
+  .tile:not(.tile--empty):hover,
+  .tile:not(.tile--empty):focus-visible,
+  .card:hover,
+  .card:focus-visible,
+  .themenblock--start .subhead:hover,
+  .themenblock--start .subhead:focus-visible {
+    transform: none;
+  }
+}
+
+/* Unterseiten (Figma 23:271): Bildfläche der Karten weiß, damit sie sich
+   vom gleichfarbigen Seitenhintergrund abhebt */
+.inhalte--center .tile:not(.tile--empty) .tile-image {
+  background: #ffffff;
 }
