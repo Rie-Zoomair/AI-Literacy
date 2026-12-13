@@ -241,6 +241,10 @@ a.nav-item {
   box-shadow: var(--card-shadow);
 }
 
+a.card {
+  text-decoration: none;
+}
+
 /* Alle Karten gleich: Abstand und Höhe aus Karte 2/3 bzw. Karte 1 */
 .card {
   gap: 32px;

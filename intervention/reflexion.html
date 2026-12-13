@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KI und Oberflächlichkeit – Reflexion</title>
+  <link rel="stylesheet" href="https://use.typekit.net/oii2cxg.css" />
+  <link rel="stylesheet" href="collage.css" />
+  <link rel="stylesheet" href="intervention.css" />
+</head>
+<body>
+  <!-- Figma 180:1427 "3.1" – Reflexion über beide KI-Reflexionen -->
+  <div class="viewport">
+    <!-- Hintergrund-Fläche -->
+    <svg class="bg-shape" id="bgShape" aria-hidden="true"><polygon id="bgPoly" fill="#FFF4C7" /></svg>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+      <nav class="crumbs">
+        <a class="chip link" href="../index.html">home</a>
+        <span class="chip">&gt;</span>
+        <a class="chip link" href="../ki-und-recherche.html">KI und Recherche</a>
+        <span class="chip">&gt;</span>
+        <a class="chip current" href="../ki-und-oberflaechlichkeit.html">KI und Oberflächlichkeit</a>
+      </nav>
+      <a class="chip link about" href="#">about</a>
+    </header>
+
+    <div class="stage" id="stage">
+      <!-- 180:1446 Fortschritt -->
+      <div class="progress">
+        <span class="step">1&nbsp;Einbettung</span>
+        <span class="sep"></span>
+        <span class="step">2&nbsp;Prototyping&nbsp;&nbsp;</span>
+        <span class="sep"></span>
+        <span class="step active">3&nbsp;&nbsp;Reflexion</span>
+        <span class="sep"></span>
+        <span class="step">4&nbsp;&nbsp;Transformation</span>
+      </div>
+
+      <!-- 180:1455 Aufgabe -->
+      <div class="task task--breit">
+        <p class="task-title">Was denkst du über die Reflexionen der KI?</p>
+        <p class="task-info">Wie unterscheidet sich die Reflexion zum Bild zur Femininität von der zur Maskulinität? Warum gibt es diese Unterschiede? Was implizieren sie, wo kommen sie her? Oder stellst du keine Unterschiede fest? Vergleiche gerne nochmal die Antworten der KI direkt miteinander.</p>
+      </div>
+
+      <!-- 180:1502 Deine Notizen aus 2.4, je Thema -->
+      <div class="rx-notizen" id="notizen"></div>
+
+      <!-- 180:1495 Feld -->
+      <textarea class="field-input field-area rx-area" id="gedanken" placeholder="Schreib hier …" aria-label="Deine Gedanken zu den Reflexionen der KI"></textarea>
+
+      <!-- 180:1443 / 180:1444 -->
+      <a class="back" id="backLink" href="ki-reflexion.html?runde=2">Zurück</a>
+      <a class="next" id="nextLink" href="#">Weiter</a>
+    </div>
+  </div>
+
+  <script src="fortschritt.js"></script>
+  <script src="intervention.js"></script>
+  <script src="reflexion.js"></script>
+</body>
+</html>

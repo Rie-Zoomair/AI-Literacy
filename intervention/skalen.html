@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KI und Oberflächlichkeit – Skalen</title>
+  <link rel="stylesheet" href="https://use.typekit.net/oii2cxg.css" />
+  <link rel="stylesheet" href="collage.css" />
+  <link rel="stylesheet" href="intervention.css" />
+</head>
+<body>
+  <!-- Figma 180:1063 "2.3" – eine Runde pro gemachter Collage, jeweils nach dem Vergleich (2.2) -->
+  <div class="viewport">
+    <!-- 180:1064 Hintergrund-Fläche -->
+    <svg class="bg-shape" id="bgShape" aria-hidden="true"><polygon id="bgPoly" fill="#FFF4C7" /></svg>
+
+    <!-- 180:1065 HEADER -->
+    <header class="header" id="header">
+      <nav class="crumbs">
+        <a class="chip link" href="../index.html">home</a>
+        <span class="chip">&gt;</span>
+        <a class="chip link" href="../ki-und-recherche.html">KI und Recherche</a>
+        <span class="chip">&gt;</span>
+        <a class="chip current" href="../ki-und-oberflaechlichkeit.html">KI und Oberflächlichkeit</a>
+      </nav>
+      <a class="chip link about" href="#">about</a>
+    </header>
+
+    <div class="stage" id="stage">
+      <!-- 180:1082 Fortschritt -->
+      <div class="progress">
+        <span class="step">1&nbsp;Einbettung</span>
+        <span class="sep"></span>
+        <span class="step active">2&nbsp;Prototyping&nbsp;&nbsp;</span>
+        <span class="sep"></span>
+        <span class="step">3&nbsp;&nbsp;Reflexion</span>
+        <span class="sep"></span>
+        <span class="step">4&nbsp;&nbsp;Transformation</span>
+      </div>
+
+      <!-- 180:1094 Thema: Umschalter wie auf den anderen Seiten -->
+      <div class="topic" id="topic" role="radiogroup" aria-label="Thema">
+        <span class="topic-knob" id="topicKnob"></span>
+        <button class="topic-opt" data-topic="feminin" role="radio" aria-checked="false">Femininität</button>
+        <button class="topic-opt" data-topic="maskulin" role="radio" aria-checked="false">Maskulinität</button>
+      </div>
+
+      <!-- 180:1137 Aufgabe -->
+      <div class="task">
+        <p class="task-title">Ordne deine Collage und das KI-Bild auf den Skalen ein.</p>
+        <p class="task-info">Zieh die Sticker auf die Linien. Notizen sind optional.</p>
+      </div>
+
+      <!-- 180:1141 Legende: die Sticker hier sind die Quelle zum Ziehen -->
+      <div class="sk-legende">
+        <div class="sk-leg">
+          <span>Meine Collage →</span>
+          <img class="sk-quelle" data-art="stern" src="assets/sticker-stern.svg" alt="Stern-Sticker für meine Collage" width="52" height="52" draggable="false" />
+        </div>
+        <div class="sk-leg">
+          <span>KI-Bild →</span>
+          <img class="sk-quelle" data-art="punkt" src="assets/sticker-punkt.svg" alt="Punkt-Sticker für das KI-Bild" width="56" height="56" draggable="false" />
+        </div>
+      </div>
+
+      <!-- 180:1148 Skalen (Zeilen baut skalen.js) -->
+      <div class="sk-skalen" id="skalen">
+        <p class="sk-titel">Die Visualisierung ist …</p>
+        <div data-gruppe="einzeln"></div>
+        <p class="sk-titel sk-titel--2">Die Visualisierungen sind …</p>
+        <div data-gruppe="vergleich"></div>
+      </div>
+
+      <!-- 180:1079 / 180:1080 -->
+      <a class="back" id="backLink" href="vergleich.html">Zurück</a>
+      <a class="next" id="nextLink" href="#">Weiter</a>
+    </div>
+  </div>
+
+  <script src="fortschritt.js"></script>
+  <script src="intervention.js"></script>
+  <script src="skalen.js"></script>
+</body>
+</html>

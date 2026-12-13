@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KI und Oberflächlichkeit – Vergleich</title>
+  <link rel="stylesheet" href="https://use.typekit.net/oii2cxg.css" />
+  <link rel="stylesheet" href="collage.css" />
+  <link rel="stylesheet" href="intervention.css" />
+</head>
+<body>
+  <!-- Figma 179:970 "2.2" – eine Runde pro gemachter Collage (?runde=2 für die zweite) -->
+  <div class="viewport">
+    <!-- 179:971 Hintergrund-Fläche -->
+    <svg class="bg-shape" id="bgShape" aria-hidden="true"><polygon id="bgPoly" fill="#FFF4C7" /></svg>
+
+    <!-- 179:972 HEADER -->
+    <header class="header" id="header">
+      <nav class="crumbs">
+        <a class="chip link" href="../index.html">home</a>
+        <span class="chip">&gt;</span>
+        <a class="chip link" href="../ki-und-recherche.html">KI und Recherche</a>
+        <span class="chip">&gt;</span>
+        <a class="chip current" href="../ki-und-oberflaechlichkeit.html">KI und Oberflächlichkeit</a>
+      </nav>
+      <a class="chip link about" href="#">about</a>
+    </header>
+
+    <div class="stage" id="stage">
+      <!-- 179:989 Fortschritt -->
+      <div class="progress">
+        <span class="step">1&nbsp;Einbettung</span>
+        <span class="sep"></span>
+        <span class="step active">2&nbsp;Prototyping&nbsp;&nbsp;</span>
+        <span class="sep"></span>
+        <span class="step">3&nbsp;&nbsp;Reflexion</span>
+        <span class="sep"></span>
+        <span class="step">4&nbsp;&nbsp;Transformation</span>
+      </div>
+
+      <!-- 179:1002 Thema: Umschalter wie auf den anderen Seiten, jedes Thema mit eigenen Bildern und Antworten -->
+      <div class="topic" id="topic" role="radiogroup" aria-label="Thema">
+        <span class="topic-knob" id="topicKnob"></span>
+        <button class="topic-opt" data-topic="feminin" role="radio" aria-checked="false">Femininität</button>
+        <button class="topic-opt" data-topic="maskulin" role="radio" aria-checked="false">Maskulinität</button>
+      </div>
+
+      <!-- 179:1033 Aufgabe -->
+      <div class="task">
+        <p class="task-title">Beschreibe das KI-Bild und vergleiche es mit deiner Collage.</p>
+      </div>
+
+      <!-- 179:1054 Bild – KI-Bild -->
+      <button class="vg-bild vg-bild--ki" id="bildKi" type="button" aria-label="KI-Bild vergrößern" disabled>
+        <img class="vg-icon" src="assets/icon-bild.svg" alt="" width="28" height="28" />
+        <img class="vg-img" alt="KI-Bild" hidden />
+      </button>
+
+      <!-- 179:1036 Bild – Meine Collage -->
+      <button class="vg-bild vg-bild--collage" id="bildCollage" type="button" aria-label="Meine Collage vergrößern" disabled>
+        <img class="vg-icon" src="assets/icon-bild.svg" alt="" width="28" height="28" />
+        <img class="vg-img" alt="Meine Collage" hidden />
+      </button>
+
+      <!-- 179:1040 Fragen -->
+      <div class="vg-fragen">
+        <label class="field">
+          <span class="field-label">Beschreibe die Visualisierung.</span>
+          <textarea class="field-input field-area vg-area-1" id="fBeschreibung" placeholder="Was siehst du? Personen, Farben, Gegenstände, Stimmung …"></textarea>
+        </label>
+        <label class="field">
+          <span class="field-label">Vergleiche deine Collage mit dem generierten Bild. Was ist ähnlich, was anders? Was überrascht dich, was hast du erwartet?</span>
+          <textarea class="field-input field-area vg-area-2" id="fVergleich" placeholder="Schreib hier …"></textarea>
+        </label>
+      </div>
+
+      <!-- 179:986 / 179:987 -->
+      <a class="back" id="backLink" href="prototyping.html?runde=2">Zurück</a>
+      <a class="next" id="nextLink" href="#">Weiter</a>
+    </div>
+
+    <!-- Großansicht beim Klick auf ein Bild -->
+    <div class="lightbox" id="lightbox" hidden>
+      <img id="lightboxImg" alt="" />
+    </div>
+  </div>
+
+  <script src="fortschritt.js"></script>
+  <script src="intervention.js"></script>
+  <script src="vergleich.js"></script>
+</body>
+</html>

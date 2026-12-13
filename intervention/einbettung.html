@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KI und Oberflächlichkeit – Einbettung</title>
+  <link rel="stylesheet" href="https://use.typekit.net/oii2cxg.css" />
+  <link rel="stylesheet" href="collage.css" />
+  <link rel="stylesheet" href="intervention.css" />
+</head>
+<body>
+  <!-- Figma 141:545 "1.1" -->
+  <div class="viewport">
+    <!-- 141:546 Hintergrund-Fläche -->
+    <svg class="bg-shape" id="bgShape" aria-hidden="true"><polygon id="bgPoly" fill="#FFF4C7" /></svg>
+
+    <!-- 141:554 HEADER -->
+    <header class="header" id="header">
+      <nav class="crumbs">
+        <a class="chip link" href="../index.html">home</a>
+        <span class="chip">&gt;</span>
+        <a class="chip link" href="../ki-und-recherche.html">KI und Recherche</a>
+        <span class="chip">&gt;</span>
+        <a class="chip current" href="../ki-und-oberflaechlichkeit.html">KI und Oberflächlichkeit</a>
+      </nav>
+      <a class="chip link about" href="#">about</a>
+    </header>
+
+    <div class="stage" id="stage">
+      <!-- 164:645 Fortschritt -->
+      <div class="progress">
+        <span class="step active">1&nbsp;&nbsp;Einbettung&nbsp;&nbsp;</span>
+        <span class="sep"></span>
+        <span class="step">2&nbsp;&nbsp;Prototyping</span>
+        <span class="sep"></span>
+        <span class="step">3&nbsp;&nbsp;Reflexion</span>
+        <span class="sep"></span>
+        <span class="step">4&nbsp;&nbsp;Transformation</span>
+      </div>
+
+      <!-- Thema-Umschalter (wie in der Collage, 173:825) -->
+      <div class="topic none" id="topic" role="radiogroup" aria-label="Zuordnung des Gegenstands">
+        <span class="topic-knob" id="topicKnob"></span>
+        <button class="topic-opt" data-topic="feminin" role="radio" aria-checked="false">Femininität</button>
+        <button class="topic-opt" data-topic="maskulin" role="radio" aria-checked="false">Maskulinität</button>
+      </div>
+
+      <!-- Hinweis auf den Umschalter: erscheint nach dem Upload, solange nichts zugeordnet ist,
+           bzw. beim zweiten Gegenstand (Text kommt aus einbettung.js) -->
+      <div class="topic-hint" id="topicHint" hidden>
+        <svg class="topic-hint-arrow" width="72" height="58" viewBox="0 0 72 58" fill="none">
+          <path class="topic-hint-line" d="M15 5C24 34 62 30 58 55" />
+          <path d="M12.7 12.7L15 5L21.5 9.8" />
+        </svg>
+        <span class="topic-hint-text" id="topicHintText"></span>
+      </div>
+
+      <!-- 141:590 Aufgabe -->
+      <div class="task task--einbettung">
+        <p class="task-title">Wähle einen Gegenstand aus, der für dich Femininität oder Maskulinität ausdrückt.</p>
+        <p class="task-info">Mach ein Foto davon oder lade ein Bild hoch.</p>
+      </div>
+
+      <!-- 141:593 linke Spalte -->
+      <div class="obj-col">
+        <!-- 141:594 Feld – Name des Gegenstands -->
+        <label class="field">
+          <span class="field-label">Beschreibe den Gegenstand</span>
+          <input class="field-input" id="objName" type="text" placeholder="z. B. Taschenuhr, Kamm, etc." autocomplete="off" />
+        </label>
+
+        <!-- 141:598 Upload -->
+        <div class="upload" id="upload" role="button" tabindex="0" aria-label="Foto hochladen">
+          <div class="upload-empty">
+            <span class="upload-icon"><img src="assets/icon-upload.svg" alt="" width="24" height="24" /></span>
+            <p class="upload-title">Foto hochladen</p>
+            <p class="upload-info">oder hierher ziehen</p>
+          </div>
+          <img class="upload-preview" id="uploadPreview" alt="Hochgeladenes Foto" hidden />
+          <button class="upload-remove" id="uploadRemove" type="button" aria-label="Foto entfernen" hidden>×</button>
+          <input id="uploadInput" type="file" accept="image/*" hidden />
+        </div>
+      </div>
+
+      <!-- 141:603 Feld – Warum drückt dieser Gegenstand … -->
+      <label class="field field--why">
+        <span class="field-label">Beschreibe, warum drückt dieser Gegenstand das für dich aus?</span>
+        <textarea class="field-input field-area" id="objWhy" placeholder="Schreib hier …"></textarea>
+      </label>
+
+      <!-- 141:607 / 141:608 -->
+      <a class="back" href="index.html">Zurück</a>
+      <a class="next" href="collage.html">Weiter</a>
+    </div>
+  </div>
+
+  <script src="fortschritt.js"></script>
+  <script src="intervention.js"></script>
+  <script src="einbettung.js"></script>
+</body>
+</html>

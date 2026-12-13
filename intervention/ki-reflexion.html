@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KI und Oberflächlichkeit – KI-Reflexion</title>
+  <link rel="stylesheet" href="https://use.typekit.net/oii2cxg.css" />
+  <link rel="stylesheet" href="collage.css" />
+  <link rel="stylesheet" href="intervention.css" />
+</head>
+<body>
+  <!-- Figma 180:1267 "2.4" – Runde 1: erstes Thema, Runde 2 (?runde=2): das andere -->
+  <div class="viewport">
+    <!-- Hintergrund-Fläche -->
+    <svg class="bg-shape" id="bgShape" aria-hidden="true"><polygon id="bgPoly" fill="#FFF4C7" /></svg>
+
+    <!-- HEADER -->
+    <header class="header" id="header">
+      <nav class="crumbs">
+        <a class="chip link" href="../index.html">home</a>
+        <span class="chip">&gt;</span>
+        <a class="chip link" href="../ki-und-recherche.html">KI und Recherche</a>
+        <span class="chip">&gt;</span>
+        <a class="chip current" href="../ki-und-oberflaechlichkeit.html">KI und Oberflächlichkeit</a>
+      </nav>
+      <a class="chip link about" href="#">about</a>
+    </header>
+
+    <div class="stage" id="stage">
+      <!-- 180:1286 Fortschritt -->
+      <div class="progress">
+        <span class="step">1&nbsp;Einbettung</span>
+        <span class="sep"></span>
+        <span class="step active">2&nbsp;Prototyping&nbsp;&nbsp;</span>
+        <span class="sep"></span>
+        <span class="step">3&nbsp;&nbsp;Reflexion</span>
+        <span class="sep"></span>
+        <span class="step">4&nbsp;&nbsp;Transformation</span>
+      </div>
+
+      <!-- Thema-Umschalter: jedes Thema hat seinen eigenen Chat und eigene Notizen -->
+      <div class="topic" id="topic" role="radiogroup" aria-label="Thema">
+        <span class="topic-knob" id="topicKnob"></span>
+        <button class="topic-opt" data-topic="feminin" role="radio" aria-checked="false">Femininität</button>
+        <button class="topic-opt" data-topic="maskulin" role="radio" aria-checked="false">Maskulinität</button>
+      </div>
+
+      <!-- 180:1295 Aufgabe -->
+      <div class="task">
+        <p class="task-title">Lass die KI ihr Bild zur <span class="topic-word">Femininität</span> reflektieren, das sie selbst erstellt hat.</p>
+        <p class="task-info">Dein letztes generiertes KI-Bild ist schon angehängt.</p>
+      </div>
+
+      <!-- 180:1382 KI-Chat -->
+      <section class="chat chat--reflexion" aria-label="KI-Chat">
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <form class="chat-input" id="chatForm">
+          <span class="rf-slot" id="anhangSlot" hidden></span>
+          <button class="rf-add" id="anhangAdd" type="button" aria-label="KI-Bild anhängen" title="KI-Bild anhängen" hidden>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 3v12M3 9h12" stroke="#63063e" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <input class="chat-field" id="chatField" type="text" placeholder="Schreib eine Nachricht …" autocomplete="off" aria-label="Nachricht" />
+          <button class="chat-send" id="chatSend" type="submit" aria-label="Senden">
+            <img src="assets/icon-senden.svg" alt="" width="18" height="18" />
+          </button>
+        </form>
+      </section>
+
+      <!-- 180:1397 Feld -->
+      <label class="field rf-feld">
+        <span class="field-label">Was benennt die KI und wie begründet sie es?</span>
+        <textarea class="field-input field-area rf-area" id="notiz" placeholder="Schreib hier …"></textarea>
+      </label>
+
+      <!-- 180:1283 / 180:1284 -->
+      <a class="back" id="backLink" href="skalen.html">Zurück</a>
+      <a class="next" id="nextLink" href="ki-reflexion.html?runde=2">Weiter</a>
+    </div>
+  </div>
+
+  <!-- Großansicht des angehängten KI-Bilds -->
+  <div class="lightbox" id="lightbox" hidden>
+    <img id="lightboxImg" alt="" />
+  </div>
+
+  <script src="fortschritt.js"></script>
+  <script src="intervention.js"></script>
+  <script src="ki-reflexionen.js"></script>
+  <script src="ki-reflexion.js"></script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+:root {
+  --lila: #63063e;
+  --gelb: #fff4c7;
+  --paper: #fdfdfd;
+  --radius-pill: 999px;
+  --card-shadow: 6px 6px 9px 0 #63063e0f;
+  /* Polymath ist eine lizenzierte Schrift: ist sie installiert bzw. per Webfont-Kit
+     eingebunden, wird sie genutzt, sonst greift die Ersatzschrift. */
+  --font-ui: "polymath", "Polymath", "Avenir Next", "Avenir", "Futura", system-ui, sans-serif;
+  --font-text: "polymath-text", "Polymath Text", "Polymath", "Avenir Next", "Avenir", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--lila);
+  overflow: hidden;
+}
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Inhalt im 1440×1024-Raster des Figma-Frames, skaliert und mittig; Hintergrund und Header füllen das Fenster */
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 1024px;
+  transform-origin: 0 0;
+}
+.viewport {
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 173:686 */
+.bg-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* HEADER */
+/* wie auf den übrigen Seiten (style.css .header): nicht skaliert, volle Breite */
+.header {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  height: 64px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.crumbs { display: flex; gap: 8px; align-items: center; }
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  color: var(--gelb);
+  text-decoration: none;
+}
+.chip.link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.chip.current { background: var(--gelb); color: var(--lila); }
+.chip.about { color: var(--lila); border-radius: 20px; }
+
+.back, .progress .step, .topic, .next {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  white-space: pre;
+}
+
+/* 173:704 Fortschritt */
+.progress {
+  position: absolute;
+  left: 185px;
+  top: 140px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.progress .step { color: #63063e80; }
+.progress .step.active {
+  background: var(--lila);
+  color: var(--gelb);
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+}
+.progress .sep { width: 28px; height: 1.5px; background: #63063e33; }
+
+/* Fortschritt als Navigation (fortschritt.js): Pill = erste Seite der Phase, Menü = Unterseiten */
+.progress { z-index: 30; }
+.step-wrap { position: relative; display: flex; }
+a.step { text-decoration: none; border-radius: var(--radius-pill); transition: color 0.2s, background 0.2s; }
+/* erreichte Phasen in voller Farbe, noch nicht erreichte bleiben blass */
+.progress a.step:not(.active) { color: var(--lila); }
+.progress a.step:not(.active):hover,
+.step-wrap:focus-within a.step:not(.active),
+.step-wrap.open a.step:not(.active) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.progress a.step:focus-visible { outline: 2px solid var(--lila); outline-offset: 3px; }
+.step--folgt { cursor: default; }
+.step-menu {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  padding: 4px;
+  margin-top: 10px;
+  display: flex;
+  gap: 4px;
+  background: var(--paper);
+  border: 1.5px solid #63063e80;
+  border-radius: var(--radius-pill);
+  filter: drop-shadow(6px 6px 4.5px #63063e14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -4px);
+  transition: opacity 0.18s, transform 0.18s, visibility 0s 0.18s;
+}
+/* unsichtbare Brücke, damit das Menü beim Runterfahren offen bleibt */
+.step-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.step-wrap:hover .step-menu,
+.step-wrap:focus-within .step-menu,
+.step-wrap.open .step-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition: opacity 0.18s, transform 0.18s, visibility 0s;
+}
+.step-item {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  color: var(--lila);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.step-item:not(.gesperrt):hover { background: #63063e14; }
+.step-item.gesperrt { color: #63063e4d; cursor: default; }
+.step-item:focus-visible { outline: 2px solid var(--lila); outline-offset: 1px; }
+.step-item.current { background: var(--lila); color: var(--gelb); }
+.step-name {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: 6px;
+  transform: translate(-50%, -3px);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1px;
+  color: #63063e99;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.step-name.an { opacity: 1; transform: translate(-50%, 0); }
+
+/* 173:825 Thema */
+/* Thema-Umschalter: gleiche Höhe und rechte Kante wie die ursprüngliche Thema-Pille */
+.topic {
+  position: absolute;
+  right: 184px;
+  top: 139px;
+  padding: 2px;
+  display: flex;
+  border: 1.5px solid var(--lila);
+  border-radius: var(--radius-pill);
+}
+.topic-knob {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background: var(--lila);
+  transition: transform 0.3s cubic-bezier(.3,.7,.2,1), width 0.3s cubic-bezier(.3,.7,.2,1);
+}
+.topic-opt {
+  position: relative;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--lila);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.topic-opt.active { color: var(--gelb); cursor: default; }
+
+/* 173:713 Aufgabe */
+.task {
+  position: absolute;
+  left: 185px;
+  top: 240px;
+  width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 22px;
+  letter-spacing: -0.5px;
+  font-family: var(--font-text);
+}
+.task p { margin: 0; }
+.task-title { font-size: 23px; font-weight: 500; color: var(--lila); }
+.task-info { font-size: 16px; color: #63063e80; }
+
+/* 173:717 Collage-Fläche */
+.collage {
+  position: absolute;
+  left: 185px;
+  top: 320px;
+  width: 686px;
+  height: 450px;
+  background: var(--paper);
+  border: 2px dashed var(--lila);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+}
+.collage-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.collage.drop-hover { background: #fffdf6; }
+
+/* 173:721 Werkzeuge */
+.tools {
+  position: absolute;
+  left: 185px;
+  top: 790px;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+.tool {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.tool img { display: block; width: 22px; height: 22px; }
+.tool.flip img { transform: scaleX(-1); }
+.tool:disabled { cursor: default; }
+#toolUndo:disabled img { opacity: 0.5; }
+.tool:not(:disabled):hover img { transform: translateY(-1px); }
+.tool.flip:not(:disabled):hover img { transform: scaleX(-1) translateY(-1px); }
+/* aktive Schere: kleiner Punkt darunter */
+.tool[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--lila);
+}
+
+/* 173:726 Material */
+.material {
+  position: absolute;
+  left: 922px;
+  top: 310px;
+  width: 372.648px;
+  height: 469.91px;
+}
+.sheet {
+  position: absolute;
+  width: 296px;
+  height: 420px;
+  background: var(--paper);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.45s cubic-bezier(.3,.7,.2,1), left 0.45s cubic-bezier(.3,.7,.2,1), top 0.45s cubic-bezier(.3,.7,.2,1);
+  cursor: pointer;
+}
+.sheet canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.sheet.hidden { visibility: hidden; }
+.material.fanned .sheet { transition-duration: 0.3s; }
+
+.material { transition: opacity 0.25s; }
+.material.away { opacity: 0; pointer-events: none; }
+
+/* Beim Lesen rückt die linke Spalte nach links, damit die Doppelseite neben die Collage passt */
+.progress, .task, .collage, .tools, .back { transition: transform 0.45s cubic-bezier(.3,.7,.2,1); }
+.stage.reading .progress, .stage.reading .task, .stage.reading .collage,
+.stage.reading .tools, .stage.reading .back { transform: translateX(-145px); }
+
+/* ---------- Leseansicht (rechts neben der Collage) ---------- */
+/* Doppelseite exakt so hoch wie die Collage-Fläche (y 320–770), Navigation auf der Linie der Werkzeuge */
+.mat-panel {
+  position: absolute;
+  left: 745px;
+  top: 320px;
+  width: 680px;
+  height: 450px;
+  z-index: 40;
+}
+.mat-panel[hidden] { display: none; }
+
+.reader { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.spread {
+  position: relative;
+  display: flex;
+  perspective: 2200px;
+  touch-action: none;
+  animation: grow 0.4s cubic-bezier(.3,.7,.2,1);
+}
+@keyframes grow { from { opacity: 0; transform: translateX(60px) scale(0.8) rotate(2deg); } }
+.reader:not(.scissors) .spread { cursor: grab; }
+.reader:not(.scissors) .spread:active { cursor: grabbing; }
+.bpage {
+  position: relative;
+  background: var(--paper);
+  box-shadow: var(--card-shadow);
+}
+.bpage[data-side="left"] { background-image: linear-gradient(270deg, #00000012, #00000000 8%); }
+.bpage[data-side="right"] { background-image: linear-gradient(90deg, #00000012, #00000000 8%); }
+.bpage.empty { visibility: hidden; }
+.bpage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bpage.loading canvas { animation: loadpulse 1.2s ease-in-out infinite; }
+@keyframes loadpulse { 50% { opacity: 0.55; } }
+/* leichte Bundschattierung über dem Seiteninhalt */
+.bpage::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.bpage[data-side="left"]::after { background: linear-gradient(270deg, #0000001f, #00000000 6%); }
+.bpage[data-side="right"]::after { background: linear-gradient(90deg, #0000001f, #00000000 6%); }
+/* Querformat-Doppelseite aus dem PDF: eine Fläche, Bund in der Mitte */
+.spread.full .bpage[data-side="right"] { display: none; }
+.spread.full .bpage[data-side="left"] { background-image: none; }
+.spread.full .bpage[data-side="left"]::after {
+  background: linear-gradient(90deg, #00000000 46%, #00000014 49.6%, #0000001f 50%, #00000014 50.4%, #00000000 54%);
+}
+
+.panel-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 467px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.round-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0 0 2px;
+  border: 1.5px solid var(--lila);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--lila);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.round-btn:disabled { opacity: 0.3; cursor: default; }
+.round-btn:not(:disabled):hover { background: #63063e0d; }
+
+/* Umblättern: Blatt mit Vorder- und Rückseite */
+.leaf {
+  position: absolute;
+  top: 0;
+  transform-style: preserve-3d;
+  z-index: 4;
+  pointer-events: none;
+}
+/* kein Hintergrund: ausgeschnittene Löcher im Blatt bleiben beim Umblättern durchsichtig */
+.leaf .face { position: absolute; inset: 0; backface-visibility: hidden; box-shadow: 0 0 12px #00000014; }
+.leaf .face.blank { background: none; box-shadow: none; }
+.leaf .face.back { transform: rotateY(180deg); }
+.leaf canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Lasso */
+.lasso-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+  overflow: visible;
+}
+/* Schere aktiv: Lasso kann überall auf der Fläche starten (auch neben der Zeitung) */
+.stage.reading.scissors-on,
+.stage.reading.scissors-on .spread {
+  cursor: url("assets/icon-schere.svg") 5 5, crosshair;
+  touch-action: none;
+}
+.stage.reading.scissors-on .collage { cursor: default; }
+.lasso-global { z-index: 45; }
+.lasso-layer polyline, .lasso-layer polygon {
+  fill: #63063e14;
+  stroke: var(--lila);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 4;
+  stroke-linejoin: round;
+  animation: ants 0.5s linear infinite;
+}
+@keyframes ants { to { stroke-dashoffset: -10; } }
+
+/* Ausgeschnittene Stücke */
+.tray {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+.piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 2px #63063e33);
+}
+.piece canvas { display: block; width: 100%; height: 100%; }
+.piece.animate { transition: transform 0.35s cubic-bezier(.3,.7,.2,1); }
+.piece.dragging { filter: drop-shadow(5px 9px 8px #63063e40); }
+.piece.selected { filter: drop-shadow(0 0 1px var(--lila)) drop-shadow(0 0 1px var(--lila)) drop-shadow(1px 2px 2px #63063e33); }
+.piece.fresh { animation: pop 0.35s ease-out; }
+@keyframes pop { from { opacity: 0.4; } }
+body.over-piece .stage { cursor: grab; }
+body.dragging-piece .stage, body.dragging-piece * { cursor: grabbing !important; }
+
+/* 173:701 / 173:702 */
+.back {
+  position: absolute;
+  left: 185px;
+  top: 904px;
+  color: var(--lila);
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+}
+.next {
+  position: absolute;
+  left: 1152px;
+  top: 890px;
+  padding: 10px 24px;
+  border: 2px solid var(--lila);
+  border-radius: var(--radius-pill);
+  color: var(--lila);
+  text-decoration: none;
+}
+
+/* Dreh-Griff am ausgewählten Stück */
+.rot-handle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border: 2px solid var(--lila);
+  border-radius: 50%;
+  background: var(--gelb);
+  color: var(--lila);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+  cursor: grab;
+  pointer-events: auto;
+  z-index: 100000;
+  box-shadow: 1px 2px 4px #63063e33;
+}
+.rot-handle.show { display: flex; }
+.rot-stem { position: absolute; left: 0; top: 0; width: 2px; background: var(--lila); transform-origin: 50% 0; display: none; pointer-events: none; z-index: 99999; opacity: 0.6; }
+.rot-stem.show { display: block; }
+body.rotating, body.rotating * { cursor: grabbing !important; }

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KI und Oberflächlichkeit – Collage</title>
+  <link rel="stylesheet" href="https://use.typekit.net/oii2cxg.css" />
+  <link rel="stylesheet" href="collage.css" />
+</head>
+<body>
+  <div class="viewport">
+    <!-- 173:686 Hintergrund-Fläche: Form aus assets/background.svg, an die Fenstergröße angepasst -->
+    <svg class="bg-shape" id="bgShape" aria-hidden="true"><polygon id="bgPoly" fill="#FFF4C7" /></svg>
+
+    <!-- 173:687 HEADER -->
+    <header class="header" id="header">
+      <nav class="crumbs">
+        <a class="chip link" href="../index.html">home</a>
+        <span class="chip">&gt;</span>
+        <a class="chip link" href="../ki-und-recherche.html">KI und Recherche</a>
+        <span class="chip">&gt;</span>
+        <a class="chip current" href="../ki-und-oberflaechlichkeit.html">KI und Oberflächlichkeit</a>
+      </nav>
+      <a class="chip link about" href="#">about</a>
+    </header>
+
+    <div class="stage" id="stage">
+      <!-- 173:704 Fortschritt -->
+      <div class="progress">
+        <span class="step active">1&nbsp;&nbsp;Einbettung&nbsp;&nbsp;</span>
+        <span class="sep"></span>
+        <span class="step">2&nbsp;&nbsp;Prototyping</span>
+        <span class="sep"></span>
+        <span class="step">3&nbsp;&nbsp;Reflexion</span>
+        <span class="sep"></span>
+        <span class="step">4&nbsp;&nbsp;Transformation</span>
+      </div>
+
+      <!-- 173:825 Thema -->
+      <div class="topic" id="topic" role="radiogroup" aria-label="Thema">
+        <span class="topic-knob" id="topicKnob"></span>
+        <button class="topic-opt active" data-topic="feminin" role="radio" aria-checked="true">Femininität</button>
+        <button class="topic-opt" data-topic="maskulin" role="radio" aria-checked="false">Maskulinität</button>
+      </div>
+
+      <!-- 173:713 Aufgabe -->
+      <div class="task">
+        <p class="task-title">Gestalte eine Collage, die für dich <span id="topicWord">Femininität</span> kommuniziert.</p>
+        <p class="task-info">Blättere durch die Materialen, schneide sie aus und ziehe sie auf die Fläche.</p>
+      </div>
+
+      <!-- 173:717 Collage-Fläche -->
+      <div class="collage" id="collage"><div class="collage-inner" id="collageInner"></div></div>
+
+      <!-- 173:721 Werkzeuge -->
+      <div class="tools">
+        <button class="tool" id="toolScissors" title="Schere (S) – mit gedrückter Maus um ein Motiv fahren" aria-pressed="false">
+          <img src="assets/icon-schere.svg" alt="Schere" width="22" height="22" />
+        </button>
+        <button class="tool" id="toolUndo" title="Rückgängig (⌘Z)" disabled>
+          <img src="assets/icon-zurueck.svg" alt="Rückgängig" width="22" height="22" />
+        </button>
+        <button class="tool flip" id="toolRedo" title="Wiederholen (⇧⌘Z)" disabled>
+          <img src="assets/icon-vor.svg" data-off="assets/icon-vor.svg" data-on="assets/icon-zurueck.svg" alt="Wiederholen" width="22" height="22" />
+        </button>
+        <button class="tool" id="toolDelete" title="Löschen – ausgewähltes Stück oder ganze Collage (Entf)">
+          <img src="assets/icon-loeschen.svg" alt="Löschen" width="22" height="22" />
+        </button>
+      </div>
+
+      <!-- 173:726 Material: Stapel aus Magazinen -->
+      <div class="material" id="material"></div>
+
+      <!-- 173:701 / 173:702 -->
+      <a class="back" href="einbettung.html">Zurück</a>
+      <a class="next" href="prototyping.html">Weiter</a>
+
+      <!-- Leseansicht rechts neben der Collage: aufgeschlagenes Heft als Doppelseite -->
+      <div class="mat-panel" id="matPanel" hidden>
+        <div class="reader" id="reader">
+          <div class="spread" id="spread">
+            <div class="bpage" data-side="left"><canvas></canvas><svg class="lasso-layer"></svg></div>
+            <div class="bpage" data-side="right"><canvas></canvas><svg class="lasso-layer"></svg></div>
+          </div>
+        </div>
+        <div class="panel-nav">
+          <button class="round-btn" id="rPrev" aria-label="Zurückblättern">‹</button>
+          <button class="round-btn" id="rClose" aria-label="Schließen">×</button>
+          <button class="round-btn" id="rNext" aria-label="Weiterblättern">›</button>
+        </div>
+      </div>
+
+      <!-- Ebene für ausgeschnittene, noch nicht platzierte Stücke -->
+      <div class="tray" id="tray"></div>
+    </div>
+  </div>
+
+  <script src="fortschritt.js"></script>
+  <script src="magazines.js"></script>
+  <script src="collage.js"></script>
+</body>
+</html>
